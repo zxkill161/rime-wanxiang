@@ -3226,6 +3226,16 @@ mixed:
       - derive/^.+$/\L$0/
       - erase/.*[\-+'_#@\.·0-9].*$/
 
+模糊音_墨奇自然码:
+  __append:
+    # 在双拼转写前派生，保留声调和分号后的辅助码。
+    - derive/^n([aeiouv]|ā|á|ǎ|à|ē|é|ě|è|ī|í|ǐ|ì|ō|ó|ǒ|ò|ū|ú|ǔ|ù|ü|ǖ|ǘ|ǚ|ǜ)/l$1/
+    - derive/^l([aeiouv]|ā|á|ǎ|à|ē|é|ě|è|ī|í|ǐ|ì|ō|ó|ǒ|ò|ū|ú|ǔ|ù|ü|ǖ|ǘ|ǚ|ǜ)/n$1/
+    - derive/^([bpmfdtnlgkhjqxrzcsyw]+)(i|ī|í|ǐ|ì)n(;.*)$/$1$2ng$3/
+    - derive/^([bpmfdtnlgkhjqxrzcsyw]+)(i|ī|í|ǐ|ì)ng(;.*)$/$1$2n$3/
+    - derive/^([bpmfdtnlgkhjqxrzcsyw]*)(e|ē|é|ě|è)n(;.*)$/$1$2ng$3/
+    - derive/^([bpmfdtnlgkhjqxrzcsyw]*)(e|ē|é|ě|è)ng(;.*)$/$1$2n$3/
+
 模糊音_nl:
   __append:
     # n - l
