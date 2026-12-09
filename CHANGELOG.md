@@ -1,5 +1,12 @@
 # Changelog
 
+## [18.2.5](https://github.com/amzxyz/rime-wanxiang/compare/v18.2.4...v18.2.5) (2026-12-09)
+
+
+### 🐛 Bug 修复
+
+* mixed update ([bb31db8](https://github.com/amzxyz/rime-wanxiang/commit/bb31db8f773294ef5afee8873cc4cabdf39654f5))
+
 ## [18.2.4](https://github.com/amzxyz/rime-wanxiang/compare/v18.2.3...v18.2.4) (2026-12-08)
 
 
