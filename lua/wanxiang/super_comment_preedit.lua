@@ -534,14 +534,17 @@ end
 
 function ZH.func(input, env)
     local context = env.engine.context
+    if context.input == "" then
+        for cand in input:iter() do yield(cand) end
+        return
+    end
     local settings = env.settings
     local has_tone = env.has_tone
     local has_aux = env.has_aux
     local is_t9 = env.is_t9
     local is_pro = env.is_pro
-    local input_str = context.input or ""
     local is_radical_mode = wanxiang.is_in_radical_mode(env)
-    local skip_comment = input_str == "" or wanxiang.is_function_mode(context)
+    local skip_comment = wanxiang.is_function_mode(context)
 
     local preedit_state = nil
     if not is_radical_mode then
@@ -591,6 +594,7 @@ function ZH.func(input, env)
             or cand_type == "compose"
             or cand_type == "super_sym"
             or cand_type == "super_emoji"
+            or cand_type == "random_tools"
             or cand_type == "url"
             or cand_type == "version"
         then
@@ -600,7 +604,7 @@ function ZH.func(input, env)
 
         local initial_comment = genuine_cand.comment
 
-        if preedit_state and initial_comment and initial_comment ~= "" then
+        if cand_type ~= "punct" and preedit_state and initial_comment and initial_comment ~= "" then
             genuine_cand.preedit = convert_preedit(
                 genuine_cand.preedit or "", initial_comment, preedit_state
             )
